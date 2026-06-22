@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloom Particle Alchemy</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage">
+    <canvas id="scene"></canvas>
+
+    <section class="hud">
+      <div class="brand">Bloom Particle Alchemy</div>
+      <div id="status">&#27700; + &#22303;&#20250;&#32858;&#25104;&#19977;&#32500;&#23665;&#27700;&#31890;&#23376;&#22320;&#35980;&#65292;&#28779;&#20250;&#23616;&#37096;&#28784;&#21270;&#31890;&#23376;&#12290;</div>
+    </section>
+
+    <aside class="panel" aria-label="element picker">
+      <button class="element active" data-type="wood"><span style="--c:#83e85b"></span>&#26408;</button>
+      <button class="element" data-type="water"><span style="--c:#38b8ff"></span>&#27700;</button>
+      <button class="element" data-type="earth"><span style="--c:#c6a45d"></span>&#22303;</button>
+      <button class="element" data-type="fire"><span style="--c:#ff5b1f"></span>&#28779;</button>
+      <label class="slider">
+        <span>&#21047;&#23376;</span>
+        <input id="brush" type="range" min="0.4" max="2.8" step="0.05" value="1.15" />
+      </label>
+      <label class="slider">
+        <span>&#20542;&#21521; / &#24038;&#25163;&#19978;&#19979;</span>
+        <input id="bias" type="range" min="-100" max="100" value="0" />
+      </label>
+      <label class="slider">
+        <span>&#36745;&#20809;</span>
+        <input id="glow" type="range" min="0.25" max="1.15" step="0.01" value="0.62" />
+      </label>
+      <button id="clear" class="ghost">&#28165;&#31354;</button>
+    </aside>
+
+    <section id="cameraPanel" class="camera-panel">
+      <video id="camera" playsinline muted></video>
+      <canvas id="handCanvas"></canvas>
+      <div class="camera-caption">LEFT: CAMERA  RIGHT: PARTICLES</div>
+      <div id="resizeHandle" class="resize-handle" aria-hidden="true"></div>
+    </section>
+
+    <section class="gesture-strip">
+      <div><strong>&#24038;&#25163;&#24038;&#21491;</strong><span>&#26059;&#36716;&#35270;&#35282;</span></div>
+      <div><strong>&#24038;&#25163;&#21069;&#21518;</strong><span>&#25511;&#21046;&#36828;&#36817;</span></div>
+      <div><strong>&#24038;&#25163;&#19978;&#19979;</strong><span>&#35843;&#33410;&#20542;&#21521;</span></div>
+      <div><strong>&#21491;&#25163;&#25423;&#21512;</strong><span>&#25345;&#32493;&#25237;&#25918;</span></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/Pass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/MaskPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/AfterimagePass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="./core.js"></script>
+  <script src="./fields.js"></script>
+  <script src="./cinematography.js"></script>
+  <script src="./io-vj.js"></script>
+</body>
+</html>
